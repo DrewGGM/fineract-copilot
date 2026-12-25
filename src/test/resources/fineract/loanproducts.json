@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "name": "Microcredit for small businesses",
+    "description": "Working capital for small businesses, repaid monthly with equal installments.",
+    "status": "loanProduct.active",
+    "currency": {
+      "code": "COP",
+      "decimalPlaces": 0
+    },
+    "principal": 3000000.0,
+    "minPrincipal": 500000.0,
+    "maxPrincipal": 20000000.0,
+    "numberOfRepayments": 12,
+    "minNumberOfRepayments": 3,
+    "maxNumberOfRepayments": 36,
+    "interestRatePerPeriod": 2.1,
+    "interestRateFrequencyType": {
+      "id": 2,
+      "value": "Per month"
+    },
+    "repaymentEvery": 1,
+    "repaymentFrequencyType": {
+      "id": 2,
+      "value": "Months"
+    },
+    "amortizationType": {
+      "id": 1,
+      "value": "Equal installments"
+    },
+    "interestType": {
+      "id": 0,
+      "value": "Declining Balance"
+    },
+    "interestCalculationPeriodType": {
+      "id": 1,
+      "value": "Same as repayment period"
+    },
+    "transactionProcessingStrategyCode": "mifos-standard-strategy"
+  }
+]

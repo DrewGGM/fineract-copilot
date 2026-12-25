@@ -1,0 +1,66 @@
+<main>
+  <header>
+    <p class="institution">Microfinance borrower portal</p>
+    @if (portal(); as portal) {
+      <h1>Hello, {{ portal.borrower.name }}</h1>
+      <p class="muted">Client {{ portal.borrower.accountNo }} · {{ portal.borrower.office }} · client since
+        {{ portal.borrower.memberSince | date: 'longDate' }}</p>
+    } @else if (failed()) {
+      <h1>Your loans are not available right now</h1>
+      <p class="muted">The portal could not reach the core banking system. Try again in a few minutes.</p>
+    } @else {
+      <h1>Loading your loans…</h1>
+    }
+  </header>
+
+  @if (portal(); as portal) {
+    <section class="loans" aria-label="Your loans">
+      @for (loan of portal.loans; track loan.loanId) {
+        <article class="loan">
+          <div class="loan-head">
+            <h2>{{ loan.product }}</h2>
+            <span class="status">{{ loan.status }}</span>
+          </div>
+          <p class="muted">Loan {{ loan.accountNo }} · principal {{ loan.principal | currency: loan.currency : 'symbol-narrow' : '1.0-0' }}</p>
+          @if (loan.outstanding > 0) {
+            <dl>
+              <div>
+                <dt>You owe</dt>
+                <dd>{{ loan.outstanding | currency: loan.currency : 'symbol-narrow' : '1.0-0' }}</dd>
+              </div>
+              <div>
+                <dt>Overdue</dt>
+                <dd>{{ loan.overdue | currency: loan.currency : 'symbol-narrow' : '1.0-0' }}</dd>
+              </div>
+              @if (loan.nextInstallment; as next) {
+                <div>
+                  <dt>Next installment</dt>
+                  <dd>{{ next.outstanding | currency: loan.currency : 'symbol-narrow' : '1.0-0' }} on
+                    {{ next.dueDate | date: 'mediumDate' }}</dd>
+                </div>
+              }
+            </dl>
+          } @else {
+            <p class="muted">Nothing to pay on this loan.</p>
+          }
+        </article>
+      } @empty {
+        <p class="muted">You have no loans yet.</p>
+      }
+    </section>
+  }
+
+  <p class="hint">Ask the assistant about your loans, or simulate a new one. It answers on your own AI account and
+    asks before it submits anything.</p>
+</main>
+
+<aiconnect-chat
+  variant="popup"
+  mcp="/api/mcp"
+  free-answers="false"
+  heading="Loan assistant"
+  system="You are the assistant of a microfinance institution's borrower portal. Answer only about the signed in borrower's loans and the institution's loan products, using the tools; never guess an amount or a date. Amounts are in the loan's currency. Before you submit a loan application, simulate it and confirm the product, amount and number of installments with the borrower. Answer in the borrower's language."
+  [attr.suggestions]="suggestions"
+  [attr.tool-labels]="toolLabels"
+  [approval]="approval"
+></aiconnect-chat>

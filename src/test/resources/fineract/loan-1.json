@@ -1,0 +1,77 @@
+{
+  "id": 1,
+  "accountNo": "000000001",
+  "clientId": 1,
+  "loanProductName": "Microcredit for small businesses",
+  "status": {
+    "id": 300,
+    "code": "loanStatusType.active",
+    "value": "Active",
+    "active": true
+  },
+  "currency": {
+    "code": "COP",
+    "decimalPlaces": 0
+  },
+  "principal": 5000000.0,
+  "numberOfRepayments": 12,
+  "summary": {
+    "totalOutstanding": 4757066.0,
+    "totalOverdue": 0
+  },
+  "repaymentSchedule": {
+    "periods": [
+      {
+        "dueDate": [
+          2026,
+          10,
+          25
+        ],
+        "totalDueForPeriod": 0.0,
+        "totalPaidForPeriod": 0.0
+      },
+      {
+        "period": 1,
+        "dueDate": [
+          2026,
+          11,
+          25
+        ],
+        "principalDue": 370706.0,
+        "interestDue": 105000.0,
+        "totalDueForPeriod": 475706.0,
+        "totalPaidForPeriod": 475706.0,
+        "totalOutstandingForPeriod": 0.0,
+        "complete": true
+      },
+      {
+        "period": 2,
+        "dueDate": [
+          2026,
+          12,
+          25
+        ],
+        "principalDue": 378491.0,
+        "interestDue": 97215.0,
+        "totalDueForPeriod": 475706.0,
+        "totalPaidForPeriod": 475706.0,
+        "totalOutstandingForPeriod": 0.0,
+        "complete": true
+      },
+      {
+        "period": 3,
+        "dueDate": [
+          2027,
+          1,
+          25
+        ],
+        "principalDue": 386439.0,
+        "interestDue": 89267.0,
+        "totalDueForPeriod": 475706.0,
+        "totalPaidForPeriod": 0,
+        "totalOutstandingForPeriod": 475706.0,
+        "complete": false
+      }
+    ]
+  }
+}

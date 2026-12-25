@@ -1,0 +1,91 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f6f5;
+  color: #14201b;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 24px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 20px 120px;
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+p {
+  margin: 0;
+}
+
+.institution {
+  color: #1f6f50;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.muted {
+  color: #55635d;
+  line-height: 1.5;
+}
+
+.loans {
+  display: grid;
+  gap: 16px;
+}
+
+.loan {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid #d9e1dd;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.loan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e4f2ea;
+  color: #1f6f50;
+  font-size: 13px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+}
+
+dt {
+  color: #55635d;
+  font-size: 13px;
+}
+
+dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.hint {
+  color: #55635d;
+}
